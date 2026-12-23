@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Starter rule for personal TeleDrive use.
+    // For public multi-user production, enable Firebase Authentication and replace `true`
+    // with `request.auth != null && request.auth.uid == userId`.
+    match /users/{userId} {
+      allow read, write: if true;
+      match /items/{itemId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}
